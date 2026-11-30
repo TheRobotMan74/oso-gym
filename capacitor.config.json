@@ -1,0 +1,9 @@
+{
+  "appId": "com.therobotman74.osogym",
+  "appName": "Oso Gym",
+  "webDir": "www",
+  "backgroundColor": "#121512",
+  "android": {
+    "backgroundColor": "#121512"
+  }
+}
