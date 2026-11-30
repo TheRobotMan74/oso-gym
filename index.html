@@ -15,9 +15,7 @@
 <meta name="theme-color" content="#1c211c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oso Gym">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: app de una columna (máx 560px), encabezado fijo arriba, barra de pestañas abajo; números grandes en condensada tipo disco de pesas. */
 :root {
@@ -283,6 +281,83 @@ table.tbl td { padding: 8px 4px; border-bottom: 1px solid var(--line); vertical-
   .big { font-size: 34px; }
   .habits { grid-template-columns: 1fr; }
 }
+
+/* ===== v7: diseño más chulo ===== */
+:root { --r: 18px; --hero-1: #2a3027; --hero-2: #141814; --hero-ink: #f1f2ec; --hero-muted: #b4bcae; --glow: rgba(238, 162, 63, .38);
+  --grad: linear-gradient(180deg, #f4b453 0%, #df8a22 100%); --card-shadow: 0 1px 1px rgba(20, 26, 20, .04), 0 8px 24px -8px rgba(20, 26, 20, .12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --card-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 30px -12px rgba(0, 0, 0, .6); --hero-1: #2b3229; --hero-2: #161a16; } }
+:root[data-theme="dark"] { --card-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 30px -12px rgba(0, 0, 0, .6); }
+body { background: radial-gradient(120% 50% at 50% -10%, var(--accent-soft), transparent 60%) fixed, var(--bg); }
+.card { border-color: color-mix(in srgb, var(--line) 70%, transparent); box-shadow: var(--card-shadow); }
+.card.hero { position: relative; overflow: hidden; color: var(--hero-ink); border: 0;
+  background: radial-gradient(90% 70% at 100% 0%, var(--glow), transparent 65%), radial-gradient(60% 60% at 0% 100%, rgba(238, 162, 63, .12), transparent 70%), linear-gradient(160deg, var(--hero-1), var(--hero-2));
+  box-shadow: 0 18px 40px -18px rgba(20, 16, 6, .55); }
+.card.hero::after { content: ""; position: absolute; right: -28px; bottom: -34px; width: 170px; height: 170px; opacity: .07; pointer-events: none;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11'/%3E%3C/svg%3E"); transform: rotate(-25deg); }
+.card.hero > * { position: relative; z-index: 1; }
+.card.hero .muted, .card.hero .eyebrow { color: var(--hero-muted); }
+.card.hero .pill.acc { background: rgba(238, 162, 63, .2); color: #f6c278; }
+.card.hero .btn.ghost { color: var(--hero-ink); border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06); }
+.card.hero .bar { background: rgba(255, 255, 255, .1); border-color: transparent; }
+.card.hero .num.big { font-size: 56px; background: linear-gradient(180deg, #fff 30%, #f6c278); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn { transition: transform .12s ease, filter .12s ease, background .2s; }
+.btn:active:not(:disabled), .icon-btn:active, .chip:active, .li:active, .habit:active { transform: scale(.97); }
+.btn:not(.ghost):not(.quiet):not(.danger) { background: var(--grad); box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 6px 16px -6px rgba(201, 118, 26, .7); color: #241503; }
+.btn.ghost { background: var(--surface-2); }
+.top h1 { font-size: clamp(25px, 7.6vw, 32px); }
+.top h1 > :first-child, .top-in h1 { overflow-wrap: anywhere; }
+.brand { width: 38px; height: 38px; flex: none; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .35); }
+.brand svg { width: 100%; height: 100%; display: block; }
+.sync { box-shadow: var(--card-shadow); }
+nav.tabs { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); border-top-color: color-mix(in srgb, var(--line) 60%, transparent); }
+nav.tabs button.on::before { display: none; }
+nav.tabs button .ic { display: flex; align-items: center; justify-content: center; width: 52px; height: 30px; border-radius: 99px; transition: background .2s, color .2s; }
+nav.tabs button.on .ic { background: var(--accent-soft); color: var(--accent-ink); }
+nav.tabs button.on { color: var(--ink); }
+.sec-title h2 { display: flex; align-items: center; gap: 8px; }
+.sec-title h2::before { content: ""; width: 4px; height: 18px; border-radius: 4px; background: var(--grad); }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chips.eq .chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.bar { height: 9px; border: 0; }
+.bar i { background: var(--grad); }
+.bar.prot i { background: linear-gradient(90deg, #4f86d6, var(--prot)); }
+.bar.over i { background: linear-gradient(90deg, #4cae72, var(--good)); }
+.week .dot.done { background: var(--grad); border-color: transparent; box-shadow: 0 4px 10px -4px rgba(201, 118, 26, .7); }
+.habit { transition: background .2s, transform .12s; }
+.habit.on .box { animation: pop .3s cubic-bezier(.3, 1.6, .5, 1); }
+.set.done .ok { animation: pop .3s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+.ex { box-shadow: var(--card-shadow); border-color: color-mix(in srgb, var(--line) 70%, transparent); }
+.ex.done-all { box-shadow: 0 0 0 2px color-mix(in srgb, var(--good) 45%, transparent), var(--card-shadow); }
+.ex-head .idx { width: 30px; height: 30px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; }
+.ex.done-all .ex-head .idx { background: var(--good-soft); color: var(--good); }
+.mbadge { width: 40px; height: 40px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .02em; color: #fff; text-transform: uppercase; }
+.mbadge.sm { width: 30px; height: 30px; border-radius: 9px; font-size: 12px; }
+.ex-count { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: .9; }
+.muscle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.muscle-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); text-align: left; min-width: 0; }
+.muscle-tile b { font-size: 13.5px; }
+.muscle-tile > span:last-child { font-size: 11.5px; color: var(--muted); }
+.ring { position: relative; width: 112px; height: 112px; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .trk { fill: none; stroke: color-mix(in srgb, var(--line) 55%, var(--surface-2)); }
+.ring .val { fill: none; stroke-linecap: round; transition: stroke-dashoffset .6s cubic-bezier(.3, .8, .3, 1); }
+.ring .in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; line-height: 1.05; }
+.ring .in .num { font-size: 26px; }
+.rings { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; justify-items: center; }
+.rings .lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 6px; text-align: center; }
+.update-card { border: 0; color: var(--on-accent); background: var(--grad); }
+.update-card .btn { background: #1c211c !important; color: #fff !important; box-shadow: none !important; }
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -10px; width: 8px; height: 12px; border-radius: 2px; opacity: 0; animation: fall 1.6s ease-in forwards; }
+@keyframes fall { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(260px) rotate(540deg); } }
+.trophy-burst { width: 64px; height: 64px; border-radius: 20px; background: var(--grad); color: #241503; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px -8px rgba(201, 118, 26, .8); animation: pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+.trophy-burst svg { width: 34px; height: 34px; }
+.sheet { border-radius: 22px 22px 0 0; box-shadow: 0 -10px 40px rgba(0, 0, 0, .25); }
+.sheet-h::before { content: ""; position: absolute; left: 50%; top: 6px; width: 40px; height: 4px; border-radius: 4px; background: var(--line); transform: translateX(-50%); }
+.sheet-h { position: relative; padding-top: 18px; }
+.target { border-radius: 12px; }
+.toast { border-radius: 14px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -1018,6 +1093,367 @@ const HABITS = [
   { id: 'meals', n: 'Hice 3 comidas o más', short: 'Comidas' },
   { id: 'protein', n: 'Llegué a mi proteína', short: 'Proteína', auto: true },
 ];
+// ---------- Más ejercicios (v7): todos se hacen con lo que hay en Planet Fitness
+// Máquinas de placas, poleas dobles ajustables, Smith, mancuernas, bancos, silla romana y peso corporal.
+Object.assign(EX, {
+  // ===== PECHO
+  'smith-incline-bench': { n: 'Press inclinado en Smith', m: ['Pecho', 'Hombro', 'Tríceps'], eq: 'Smith + banco', t: 'comp', rest: 150, inc: 5,
+    cues: ['Banco a 30°, la barra debe bajar a la parte alta del pecho.', 'Escápulas juntas y abajo, pies firmes.', 'Baja en 2 segundos y empuja sin rebotar.', 'Pon los seguros justo arriba de tu pecho.'] },
+  'smith-decline-bench': { n: 'Press declinado en Smith', m: ['Pecho', 'Tríceps'], eq: 'Smith + banco declinado', t: 'comp', rest: 150, inc: 5,
+    cues: ['Banco un poco declinado o con la cadera elevada.', 'La barra baja a la parte baja del pecho.', 'Codos a 45°, empuja hacia arriba recto.'] },
+  'smith-close-bench': { n: 'Press cerrado en Smith', m: ['Tríceps', 'Pecho'], eq: 'Smith + banco', t: 'comp', rest: 120, inc: 5,
+    cues: ['Manos al ancho de los hombros, no más cerradas.', 'Codos pegados al cuerpo al bajar.', 'Empuja pensando en estirar los brazos con el tríceps.'] },
+  'db-bench': { n: 'Press de banca con mancuernas', m: ['Pecho', 'Tríceps', 'Hombro'], eq: 'Mancuernas + banco', t: 'comp', rest: 120, inc: 5,
+    cues: ['Súbete las mancuernas apoyándolas en los muslos y acuéstate con ellas.', 'Escápulas juntas, mancuernas a los lados del pecho.', 'Empuja arriba y un poco hacia adentro.', 'Baja controlado hasta sentir estiramiento.'] },
+  'db-decline-press': { n: 'Press declinado con mancuernas', m: ['Pecho', 'Tríceps'], eq: 'Mancuernas + banco', t: 'comp', rest: 120, inc: 5,
+    cues: ['Banco declinado o pies arriba del banco con la cadera elevada.', 'Mancuernas a la altura del pecho bajo.', 'Empuja y aprieta el pecho arriba.'] },
+  'db-fly': { n: 'Aperturas con mancuernas', m: ['Pecho'], eq: 'Mancuernas + banco', t: 'iso', rest: 75, inc: 5,
+    cues: ['Codos un poco doblados y fijos, como abrazando un barril.', 'Abre hasta sentir estiramiento, sin bajar de más.', 'Cierra apretando el pecho; no choques las mancuernas.'] },
+  'db-incline-fly': { n: 'Aperturas inclinadas con mancuernas', m: ['Pecho', 'Hombro'], eq: 'Mancuernas + banco', t: 'iso', rest: 75, inc: 5,
+    cues: ['Banco a 30°.', 'Codos ligeramente doblados todo el tiempo.', 'Abre lento, cierra sobre la parte alta del pecho.'] },
+  'db-squeeze-press': { n: 'Press con mancuernas juntas (squeeze)', m: ['Pecho', 'Tríceps'], eq: 'Mancuernas + banco', t: 'comp', rest: 90, inc: 5,
+    cues: ['Junta las mancuernas y apriétalas entre sí todo el movimiento.', 'Bájalas juntas al centro del pecho.', 'Empuja sin dejar de apretar: lo vas a sentir en el centro del pecho.'] },
+  'db-pullover': { n: 'Pullover con mancuerna', m: ['Pecho', 'Espalda'], eq: 'Mancuerna + banco', t: 'iso', rest: 75, inc: 5,
+    cues: ['Acostado, sostén una mancuerna con las dos manos sobre el pecho.', 'Bájala en arco por detrás de la cabeza con los codos casi rectos.', 'Sube hasta arriba del pecho sin doblar más los codos.'] },
+  'incline-machine-press': { n: 'Press inclinado en máquina', m: ['Pecho', 'Hombro', 'Tríceps'], eq: 'Máquina', t: 'comp', rest: 120, inc: 5,
+    cues: ['Asiento para que las manijas queden a la altura del pecho alto.', 'Espalda pegada al respaldo.', 'Empuja arriba sin bloquear, baja lento.'] },
+  'machine-chest-press-1arm': { n: 'Press de pecho en máquina a una mano', m: ['Pecho', 'Tríceps'], eq: 'Máquina', t: 'comp', rest: 75, inc: 5,
+    cues: ['Usa la máquina de press con un brazo a la vez.', 'Mano libre en el abdomen para no girar el torso.', 'Igual reps de cada lado, empieza por el más débil.'] },
+  'cable-fly-low': { n: 'Cruce de poleas de abajo hacia arriba', m: ['Pecho', 'Hombro'], eq: 'Poleas', t: 'iso', rest: 75, inc: 5,
+    cues: ['Poleas en la parte baja.', 'Sube las manos en arco hasta la altura de la barbilla.', 'Aprieta la parte alta del pecho y baja lento.'] },
+  'cable-fly-high': { n: 'Cruce de poleas de arriba hacia abajo', m: ['Pecho'], eq: 'Poleas', t: 'iso', rest: 75, inc: 5,
+    cues: ['Poleas arriba, un paso al frente.', 'Lleva las manos hacia el ombligo cruzando un poco.', 'Pausa 1 segundo y regresa controlado.'] },
+  'cable-press': { n: 'Press de pecho de pie en polea', m: ['Pecho', 'Tríceps'], eq: 'Poleas', t: 'comp', rest: 90, inc: 5,
+    cues: ['Poleas a la altura del pecho, de espaldas a la máquina.', 'Un pie adelante, abdomen firme.', 'Empuja al frente juntando las manos.'] },
+  'cable-fly-1arm': { n: 'Cruce de polea a un brazo', m: ['Pecho'], eq: 'Polea', t: 'iso', rest: 60, inc: 5,
+    cues: ['De lado a la polea, brazo casi recto.', 'Cruza la mano hasta pasar el centro del pecho.', 'Regresa lento sintiendo el estiramiento.'] },
+  'push-up': { n: 'Lagartijas', m: ['Pecho', 'Tríceps', 'Hombro'], eq: 'Peso corporal', t: 'comp', rest: 90, inc: 0, bw: true,
+    cues: ['Manos un poco más anchas que los hombros, cuerpo en línea recta.', 'Baja hasta casi tocar el piso con el pecho.', 'Si son muy fáciles, pon los pies en un banco. Peso 0 = solo tu cuerpo.'] },
+  'incline-push-up': { n: 'Lagartijas inclinadas (manos en banco)', m: ['Pecho', 'Tríceps'], eq: 'Peso corporal + banco', t: 'comp', rest: 75, inc: 0, bw: true,
+    cues: ['Manos sobre un banco o la barra del Smith.', 'Cuerpo recto, baja el pecho a la orilla.', 'Entre más bajo el apoyo, más difícil.'] },
+  'assisted-dip': { n: 'Fondos en máquina asistida', m: ['Pecho', 'Tríceps'], eq: 'Máquina asistida', t: 'comp', rest: 120, inc: 5,
+    cues: ['Rodillas en la plataforma; más peso = más ayuda.', 'Inclínate un poco al frente para meter más pecho.', 'Baja hasta que los hombros queden a la altura de los codos.'] },
+  'bench-dip': { n: 'Fondos entre bancos', m: ['Tríceps', 'Pecho'], eq: 'Banco', t: 'comp', rest: 75, inc: 0, bw: true,
+    cues: ['Manos en la orilla del banco, piernas al frente.', 'Baja doblando los codos hacia atrás, no hacia los lados.', 'No bajes de más si te molesta el hombro.'] },
+
+  // ===== ESPALDA
+  'wide-pulldown': { n: 'Jalón agarre abierto', m: ['Espalda', 'Bíceps'], eq: 'Polea', t: 'comp', rest: 120, inc: 5,
+    cues: ['Agarre ancho en las curvas de la barra.', 'Saca el pecho y jala la barra a la clavícula.', 'Sube lento hasta estirar los dorsales.'] },
+  'reverse-pulldown': { n: 'Jalón agarre supino', m: ['Espalda', 'Bíceps'], eq: 'Polea', t: 'comp', rest: 120, inc: 5,
+    cues: ['Palmas hacia ti, al ancho de los hombros.', 'Jala con los codos hacia las costillas.', 'Muy bueno para dorsal bajo y bíceps.'] },
+  'single-arm-pulldown': { n: 'Jalón a un brazo en polea', m: ['Espalda'], eq: 'Polea alta (manija)', t: 'iso', rest: 75, inc: 5,
+    cues: ['Hincado o sentado junto a la polea, manija en una mano.', 'Jala el codo hacia la cadera.', 'Estira completo arriba, siente el dorsal.'] },
+  'machine-pulldown': { n: 'Jalón en máquina (palancas)', m: ['Espalda', 'Bíceps'], eq: 'Máquina', t: 'comp', rest: 120, inc: 5,
+    cues: ['Ajusta el cojín sobre los muslos.', 'Jala las manijas hacia abajo con los codos.', 'Puedes hacerlo un brazo a la vez.'] },
+  'assisted-pullup': { n: 'Dominadas en máquina asistida', m: ['Espalda', 'Bíceps'], eq: 'Máquina asistida', t: 'comp', rest: 120, inc: 5,
+    cues: ['Más peso en la máquina = más ayuda. Ve bajando la ayuda con las semanas.', 'Agarre un poco más ancho que los hombros.', 'Sube hasta que la barbilla pase las manijas, baja completo.'] },
+  'assisted-chinup': { n: 'Dominadas supinas asistidas', m: ['Espalda', 'Bíceps'], eq: 'Máquina asistida', t: 'comp', rest: 120, inc: 5,
+    cues: ['Palmas hacia ti en las manijas cerradas.', 'Sube con el pecho hacia las manos.', 'Baja hasta estirar los brazos.'] },
+  'wide-seated-row': { n: 'Remo sentado agarre abierto', m: ['Espalda', 'Hombro'], eq: 'Polea baja (barra)', t: 'comp', rest: 90, inc: 5,
+    cues: ['Barra larga, agarre ancho.', 'Jala hacia el pecho bajo con los codos abiertos.', 'Junta las escápulas 1 segundo.'] },
+  'single-arm-cable-row': { n: 'Remo a un brazo en polea', m: ['Espalda', 'Bíceps'], eq: 'Polea (manija)', t: 'comp', rest: 75, inc: 5,
+    cues: ['Polea a media altura, un pie adelante.', 'Jala el codo hacia atrás y gira un poco el torso al final.', 'Estira el brazo completo al regresar.'] },
+  'smith-row': { n: 'Remo inclinado en Smith', m: ['Espalda', 'Bíceps'], eq: 'Smith', t: 'comp', rest: 120, inc: 5,
+    cues: ['Inclínate a unos 45° con la espalda recta.', 'Jala la barra hacia el ombligo.', 'Baja controlado sin redondear la espalda.'] },
+  'db-chest-supported-row': { n: 'Remo con mancuernas pecho en banco', m: ['Espalda', 'Bíceps'], eq: 'Mancuernas + banco', t: 'comp', rest: 90, inc: 5,
+    cues: ['Banco a 30–45°, acuéstate boca abajo.', 'Jala las mancuernas hacia la cadera.', 'Cero impulso: el banco te sostiene.'] },
+  'db-seal-row': { n: 'Remo con mancuernas boca abajo en banco plano', m: ['Espalda'], eq: 'Mancuernas + banco', t: 'comp', rest: 90, inc: 5,
+    cues: ['Acuéstate boca abajo en un banco plano alto (o sobre dos discos).', 'Jala con los codos hacia atrás.', 'Aprieta la espalda alta arriba.'] },
+  'db-row-2arm': { n: 'Remo inclinado con dos mancuernas', m: ['Espalda', 'Bíceps'], eq: 'Mancuernas', t: 'comp', rest: 90, inc: 5,
+    cues: ['Rodillas un poco dobladas, cadera atrás, espalda recta.', 'Jala las dos mancuernas a la cadera.', 'Baja controlado.'] },
+  'machine-high-row': { n: 'Remo alto en máquina', m: ['Espalda', 'Hombro'], eq: 'Máquina', t: 'comp', rest: 90, inc: 5,
+    cues: ['Manijas arriba al frente.', 'Jala hacia abajo y atrás como un remo inclinado.', 'Aprieta escápulas al final.'] },
+  'straight-arm-pulldown': { n: 'Jalón con brazos rectos', m: ['Espalda'], eq: 'Polea alta (barra o cuerda)', t: 'iso', rest: 60, inc: 5,
+    cues: ['De pie frente a la polea alta, brazos casi rectos.', 'Lleva la barra hasta los muslos usando la espalda.', 'Sube lento hasta la altura de los ojos.'] },
+  'cable-shrug': { n: 'Encogimientos en polea', m: ['Trapecio'], eq: 'Polea baja (barra)', t: 'iso', rest: 60, inc: 5,
+    cues: ['Brazos estirados, barra frente a los muslos.', 'Sube los hombros a las orejas y pausa.', 'No gires los hombros, solo arriba y abajo.'] },
+  'db-shrug': { n: 'Encogimientos con mancuernas', m: ['Trapecio'], eq: 'Mancuernas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Mancuernas a los lados, brazos rectos.', 'Sube los hombros lo más alto posible y aprieta 1 segundo.', 'Baja completo.'] },
+  'smith-shrug': { n: 'Encogimientos en Smith', m: ['Trapecio'], eq: 'Smith', t: 'iso', rest: 60, inc: 10,
+    cues: ['Barra al frente de los muslos, agarre al ancho de hombros.', 'Sube los hombros recto hacia arriba.', 'Pausa arriba, baja lento.'] },
+  'back-extension-bw': { n: 'Hiperextensiones en silla romana', m: ['Espalda', 'Glúteo', 'Femoral'], eq: 'Banco de hiperextensión', t: 'iso', rest: 75, inc: 5,
+    cues: ['Cojín justo debajo de la cadera.', 'Baja con la espalda recta y sube hasta quedar en línea.', 'Abraza un disco o mancuerna para hacerlo más pesado.'] },
+  'superman': { n: 'Superman en el piso', m: ['Espalda', 'Glúteo'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Boca abajo, brazos al frente.', 'Levanta brazos y piernas al mismo tiempo, pausa 2 segundos.', 'Baja lento.'] },
+
+  // ===== HOMBRO
+  'smith-shoulder-press': { n: 'Press militar en Smith', m: ['Hombro', 'Tríceps'], eq: 'Smith + banco', t: 'comp', rest: 150, inc: 5,
+    cues: ['Banco vertical, la barra baja frente a la cara hasta la barbilla.', 'Abdomen firme, espalda pegada.', 'Empuja hasta casi estirar los brazos.'] },
+  'db-standing-press': { n: 'Press de hombro con mancuernas de pie', m: ['Hombro', 'Tríceps'], eq: 'Mancuernas', t: 'comp', rest: 120, inc: 5,
+    cues: ['Aprieta glúteos y abdomen para no arquearte.', 'Empuja desde los hombros hasta arriba.', 'Baja hasta las orejas.'] },
+  'arnold-press': { n: 'Press Arnold', m: ['Hombro', 'Tríceps'], eq: 'Mancuernas + banco', t: 'comp', rest: 90, inc: 5,
+    cues: ['Empieza con las palmas hacia ti frente a la cara.', 'Mientras empujas, gira las palmas hacia el frente.', 'Al bajar regresa el giro.'] },
+  'db-front-raise': { n: 'Elevaciones frontales con mancuernas', m: ['Hombro'], eq: 'Mancuernas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Sube los brazos al frente hasta la altura de los ojos.', 'Codos apenas doblados.', 'Baja lento, sin balancearte.'] },
+  'cable-front-raise': { n: 'Elevación frontal en polea', m: ['Hombro'], eq: 'Polea baja (cuerda o barra)', t: 'iso', rest: 60, inc: 5,
+    cues: ['De espaldas a la polea baja, cable entre las piernas.', 'Sube al frente hasta los hombros.', 'Tensión constante en todo el recorrido.'] },
+  'db-lateral-seated': { n: 'Elevaciones laterales sentado', m: ['Hombro'], eq: 'Mancuernas + banco', t: 'iso', rest: 60, inc: 5,
+    cues: ['Sentado en la orilla del banco, sin columpiarte.', 'Sube a los lados hasta los hombros.', 'Peso ligero, baja en 2 segundos.'] },
+  'db-lean-lateral': { n: 'Elevación lateral inclinado a un brazo', m: ['Hombro'], eq: 'Mancuerna', t: 'iso', rest: 45, inc: 5,
+    cues: ['Agárrate de un poste e inclínate hacia el lado contrario.', 'Sube la mancuerna de lado hasta el hombro.', 'Da más estiramiento abajo.'] },
+  'machine-lateral-raise': { n: 'Elevaciones laterales en máquina', m: ['Hombro'], eq: 'Máquina', t: 'iso', rest: 60, inc: 5,
+    cues: ['Codos contra los cojines.', 'Sube los codos a los lados hasta la altura del hombro.', 'Baja lento, no dejes caer las placas.'] },
+  'db-rear-delt-fly': { n: 'Pájaros con mancuernas inclinado', m: ['Hombro', 'Espalda'], eq: 'Mancuernas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Inclínate casi paralelo al piso con la espalda recta.', 'Abre los brazos a los lados con los codos un poco doblados.', 'Piensa en llevar las manos lejos, no atrás.'] },
+  'incline-rear-delt': { n: 'Pájaros boca abajo en banco inclinado', m: ['Hombro', 'Espalda'], eq: 'Mancuernas + banco', t: 'iso', rest: 60, inc: 5,
+    cues: ['Banco a 30–45°, pecho apoyado.', 'Abre los brazos a los lados.', 'Pausa arriba, baja lento.'] },
+  'cable-rear-delt': { n: 'Pájaros cruzados en poleas', m: ['Hombro', 'Espalda'], eq: 'Poleas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Poleas a la altura del hombro, cables cruzados (mano derecha toma el izquierdo).', 'Abre los brazos hacia atrás a la altura del hombro.', 'Regresa lento.'] },
+  'cable-upright-row': { n: 'Remo al mentón en polea', m: ['Hombro', 'Trapecio'], eq: 'Polea baja (barra o cuerda)', t: 'comp', rest: 75, inc: 5,
+    cues: ['Agarre al ancho de hombros, no muy cerrado.', 'Sube los codos a los lados hasta la altura del pecho.', 'Si molesta el hombro, sube menos.'] },
+  'db-upright-row': { n: 'Remo al mentón con mancuernas', m: ['Hombro', 'Trapecio'], eq: 'Mancuernas', t: 'comp', rest: 75, inc: 5,
+    cues: ['Mancuernas al frente de los muslos.', 'Sube con los codos por delante, hasta el pecho.', 'Baja controlado.'] },
+  'cable-y-raise': { n: 'Elevación en Y en polea', m: ['Hombro', 'Espalda'], eq: 'Poleas bajas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Toma los cables cruzados desde abajo.', 'Sube los brazos en diagonal formando una Y.', 'Peso ligero, muy controlado.'] },
+  'cable-external-rotation': { n: 'Rotación externa en polea', m: ['Hombro'], eq: 'Polea (manija)', t: 'iso', rest: 45, inc: 5,
+    cues: ['Codo pegado al cuerpo a 90°.', 'Gira el antebrazo hacia afuera.', 'Ligero: es para cuidar y fortalecer el hombro.'] },
+
+  // ===== BÍCEPS
+  'machine-curl': { n: 'Curl de bíceps en máquina', m: ['Bíceps'], eq: 'Máquina', t: 'iso', rest: 60, inc: 5,
+    cues: ['Codos alineados con el eje de la máquina.', 'Sube apretando y baja lento.', 'No despegues la espalda del respaldo.'] },
+  'db-preacher-curl': { n: 'Curl predicador con mancuerna', m: ['Bíceps'], eq: 'Mancuerna + banco predicador', t: 'iso', rest: 60, inc: 5,
+    cues: ['Brazo apoyado en el cojín del predicador.', 'Sube sin despegar el brazo.', 'Baja casi hasta estirar.'] },
+  'incline-db-curl': { n: 'Curl inclinado con mancuernas', m: ['Bíceps'], eq: 'Mancuernas + banco', t: 'iso', rest: 60, inc: 5,
+    cues: ['Banco a 45–60°, brazos colgando atrás.', 'Sube sin mover los codos al frente.', 'Gran estiramiento del bíceps: usa menos peso.'] },
+  'concentration-curl': { n: 'Curl concentrado', m: ['Bíceps'], eq: 'Mancuerna + banco', t: 'iso', rest: 60, inc: 5,
+    cues: ['Sentado, codo apoyado en la parte interna del muslo.', 'Sube girando la palma hacia ti.', 'Aprieta arriba 1 segundo.'] },
+  'db-spider-curl': { n: 'Curl araña en banco inclinado', m: ['Bíceps'], eq: 'Mancuernas + banco', t: 'iso', rest: 60, inc: 5,
+    cues: ['Boca abajo en banco inclinado, brazos colgando.', 'Sube sin mover los codos.', 'Aprieta fuerte arriba.'] },
+  'cable-hammer-curl': { n: 'Curl martillo con cuerda en polea', m: ['Bíceps', 'Antebrazo'], eq: 'Polea baja con cuerda', t: 'iso', rest: 60, inc: 5,
+    cues: ['Toma la cuerda con las palmas enfrentadas.', 'Codos fijos a los lados.', 'Sube hasta el pecho y baja lento.'] },
+  'cable-curl-high': { n: 'Curl en polea alta (bíceps doble)', m: ['Bíceps'], eq: 'Poleas altas', t: 'iso', rest: 60, inc: 5,
+    cues: ['En medio de las dos poleas altas, brazos abiertos en cruz.', 'Dobla los codos llevando las manos a las orejas.', 'Los codos no bajan.'] },
+  'cable-bayesian-curl': { n: 'Curl de espaldas a la polea', m: ['Bíceps'], eq: 'Polea baja (manija)', t: 'iso', rest: 60, inc: 5,
+    cues: ['De espaldas a la polea, brazo estirado hacia atrás.', 'Sube sin adelantar el codo.', 'Gran estiramiento: un brazo a la vez.'] },
+  'smith-drag-curl': { n: 'Curl arrastre en Smith', m: ['Bíceps'], eq: 'Smith', t: 'iso', rest: 60, inc: 5,
+    cues: ['Barra pegada al cuerpo.', 'Sube arrastrándola por el abdomen llevando los codos atrás.', 'Baja controlado.'] },
+  'zottman-curl': { n: 'Curl Zottman', m: ['Bíceps', 'Antebrazo'], eq: 'Mancuernas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Sube con las palmas hacia arriba.', 'Arriba gira las palmas hacia abajo.', 'Baja lento con las palmas abajo.'] },
+  'db-curl-both': { n: 'Curl con mancuernas simultáneo', m: ['Bíceps'], eq: 'Mancuernas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Sube las dos mancuernas al mismo tiempo.', 'Codos pegados y torso quieto.', 'Baja en 2 segundos.'] },
+  'cross-body-hammer': { n: 'Curl martillo cruzado', m: ['Bíceps', 'Antebrazo'], eq: 'Mancuernas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Lleva la mancuerna en diagonal hacia el hombro contrario.', 'Palma mirando al cuerpo.', 'Alterna brazos.'] },
+
+  // ===== TRÍCEPS
+  'triceps-bar-pushdown': { n: 'Extensión de tríceps en polea con barra', m: ['Tríceps'], eq: 'Polea alta (barra)', t: 'iso', rest: 60, inc: 5,
+    cues: ['Codos pegados a los costados.', 'Empuja hasta estirar y aprieta.', 'Sube sin que los codos se vayan al frente.'] },
+  'triceps-reverse-pushdown': { n: 'Extensión de tríceps agarre invertido', m: ['Tríceps'], eq: 'Polea alta (barra)', t: 'iso', rest: 60, inc: 5,
+    cues: ['Palmas hacia arriba.', 'Codos fijos, empuja abajo.', 'Usa un poco menos de peso que normal.'] },
+  'single-arm-pushdown': { n: 'Extensión de tríceps a un brazo', m: ['Tríceps'], eq: 'Polea alta (manija)', t: 'iso', rest: 45, inc: 5,
+    cues: ['Manija en una mano, codo pegado.', 'Estira completo y aprieta.', 'Igual reps de cada lado.'] },
+  'machine-triceps': { n: 'Extensión de tríceps en máquina', m: ['Tríceps'], eq: 'Máquina', t: 'iso', rest: 60, inc: 5,
+    cues: ['Codos apoyados en el cojín, alineados con el eje.', 'Empuja hasta estirar.', 'Regresa lento.'] },
+  'machine-dip': { n: 'Fondos en máquina sentado', m: ['Tríceps', 'Pecho'], eq: 'Máquina', t: 'comp', rest: 90, inc: 5,
+    cues: ['Toma las manijas a los lados, espalda pegada.', 'Empuja hacia abajo hasta estirar los brazos.', 'Sube controlado.'] },
+  'db-skull-crusher': { n: 'Rompecráneos con mancuernas', m: ['Tríceps'], eq: 'Mancuernas + banco', t: 'iso', rest: 75, inc: 5,
+    cues: ['Acostado, mancuernas arriba con palmas enfrentadas.', 'Dobla los codos bajando las mancuernas a los lados de la cabeza.', 'Los codos apuntan al techo todo el tiempo.'] },
+  'db-overhead-ext': { n: 'Extensión sobre la cabeza con mancuerna', m: ['Tríceps'], eq: 'Mancuerna + banco', t: 'iso', rest: 75, inc: 5,
+    cues: ['Sentado con respaldo, mancuerna con las dos manos detrás de la cabeza.', 'Estira los brazos arriba.', 'Baja hasta sentir estiramiento.'] },
+  'db-kickback': { n: 'Patada de tríceps con mancuerna', m: ['Tríceps'], eq: 'Mancuerna + banco', t: 'iso', rest: 45, inc: 5,
+    cues: ['Inclinado con una mano en el banco, codo pegado al cuerpo y alto.', 'Estira el brazo hacia atrás y aprieta.', 'Solo se mueve el antebrazo.'] },
+  'cable-kickback': { n: 'Patada de tríceps en polea', m: ['Tríceps'], eq: 'Polea baja (sin manija)', t: 'iso', rest: 45, inc: 5,
+    cues: ['Inclinado frente a la polea baja.', 'Codo pegado, estira el brazo atrás.', 'Pausa con el brazo estirado.'] },
+  'cable-overhead-bar': { n: 'Extensión sobre la cabeza con barra en polea', m: ['Tríceps'], eq: 'Polea (barra)', t: 'iso', rest: 60, inc: 5,
+    cues: ['De espaldas a la polea, barra detrás de la cabeza.', 'Estira al frente y arriba.', 'Codos apuntando al frente, cerca de la cabeza.'] },
+  'smith-jm-press': { n: 'Press JM en Smith', m: ['Tríceps'], eq: 'Smith + banco', t: 'comp', rest: 90, inc: 5,
+    cues: ['Agarre al ancho de hombros, codos al frente.', 'Baja la barra hacia la barbilla doblando los codos.', 'Empuja estirando los brazos. Peso moderado.'] },
+  'diamond-push-up': { n: 'Lagartijas diamante', m: ['Tríceps', 'Pecho'], eq: 'Peso corporal', t: 'comp', rest: 60, inc: 0, bw: true,
+    cues: ['Manos juntas formando un diamante bajo el pecho.', 'Codos pegados al bajar.', 'Si cuesta mucho, apoya las rodillas.'] },
+
+  // ===== ANTEBRAZO
+  'db-wrist-curl': { n: 'Curl de muñeca con mancuernas', m: ['Antebrazo'], eq: 'Mancuernas + banco', t: 'iso', rest: 45, inc: 5,
+    cues: ['Antebrazos sobre el banco, muñecas en la orilla, palmas arriba.', 'Sube solo con las muñecas.', 'Reps altas: 15–20.'] },
+  'db-reverse-wrist-curl': { n: 'Curl de muñeca invertido', m: ['Antebrazo'], eq: 'Mancuernas + banco', t: 'iso', rest: 45, inc: 5,
+    cues: ['Palmas hacia abajo, muñecas en la orilla del banco.', 'Sube el dorso de la mano.', 'Peso ligero, controlado.'] },
+  'cable-reverse-curl': { n: 'Curl invertido en polea', m: ['Antebrazo', 'Bíceps'], eq: 'Polea baja (barra)', t: 'iso', rest: 60, inc: 5,
+    cues: ['Palmas hacia abajo.', 'Codos fijos, sube la barra al pecho.', 'Trabaja antebrazo y braquial.'] },
+  'farmer-walk': { n: 'Caminata de granjero', m: ['Antebrazo', 'Trapecio', 'Abdomen'], eq: 'Mancuernas', t: 'comp', rest: 90, inc: 5,
+    cues: ['Mancuernas pesadas a los lados.', 'Camina derecho, hombros atrás, pasos cortos.', 'En reps pon los segundos (por ejemplo 40).'] },
+  'db-hold': { n: 'Sostener mancuernas (agarre)', m: ['Antebrazo'], eq: 'Mancuernas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Sostén mancuernas pesadas con brazos rectos.', 'Aguanta lo más que puedas sin que se te resbalen.', 'En reps pon los segundos.'] },
+
+  // ===== CUÁDRICEPS
+  'smith-front-squat': { n: 'Sentadilla frontal en Smith', m: ['Cuádriceps', 'Glúteo'], eq: 'Smith', t: 'comp', rest: 150, inc: 5,
+    cues: ['Barra sobre la parte frontal de los hombros, codos altos.', 'Torso muy derecho.', 'Baja profundo empujando las rodillas hacia afuera.'] },
+  'smith-narrow-squat': { n: 'Sentadilla en Smith pies al frente (hack)', m: ['Cuádriceps'], eq: 'Smith', t: 'comp', rest: 150, inc: 5,
+    cues: ['Pies juntos al ancho de cadera y bien adelante de la barra.', 'Baja profundo con la espalda recargada en la barra.', 'Lo vas a sentir mucho en el cuádriceps.'] },
+  'smith-split-squat': { n: 'Zancada fija en Smith', m: ['Cuádriceps', 'Glúteo'], eq: 'Smith', t: 'comp', rest: 90, inc: 5,
+    cues: ['Un pie adelante y otro atrás, barra en la espalda.', 'Baja recto hasta casi tocar el piso con la rodilla de atrás.', 'Reps por pierna.'] },
+  'smith-bulgarian': { n: 'Sentadilla búlgara en Smith', m: ['Cuádriceps', 'Glúteo'], eq: 'Smith + banco', t: 'comp', rest: 120, inc: 5,
+    cues: ['Pie de atrás sobre el banco.', 'Baja recto con la barra guiando.', 'Empuja con el pie de adelante.'] },
+  'smith-reverse-lunge': { n: 'Zancada hacia atrás en Smith', m: ['Glúteo', 'Cuádriceps'], eq: 'Smith', t: 'comp', rest: 90, inc: 5,
+    cues: ['Da un paso hacia atrás y baja.', 'El peso va en el pie de adelante.', 'Regresa y alterna o haz todas de un lado.'] },
+  'leg-press-narrow': { n: 'Prensa de pierna pies cerrados y bajos', m: ['Cuádriceps'], eq: 'Prensa', t: 'comp', rest: 120, inc: 10,
+    cues: ['Pies juntos en la parte baja de la plataforma.', 'Baja hasta donde la cadera no se despegue.', 'Más cuádriceps.'] },
+  'leg-press-1leg': { n: 'Prensa a una pierna', m: ['Cuádriceps', 'Glúteo'], eq: 'Prensa', t: 'comp', rest: 75, inc: 10,
+    cues: ['Un pie al centro de la plataforma.', 'Baja controlado sin girar la cadera.', 'Igual reps con cada pierna.'] },
+  'leg-extension-1leg': { n: 'Extensión de cuádriceps a una pierna', m: ['Cuádriceps'], eq: 'Máquina', t: 'iso', rest: 45, inc: 5,
+    cues: ['Una pierna a la vez.', 'Pausa arriba 1 segundo.', 'Baja lento.'] },
+  'goblet-squat': { n: 'Sentadilla goblet con mancuerna', m: ['Cuádriceps', 'Glúteo'], eq: 'Mancuerna', t: 'comp', rest: 120, inc: 5,
+    cues: ['Sostén la mancuerna vertical pegada al pecho.', 'Baja entre las rodillas con el torso derecho.', 'Empuja con todo el pie.'] },
+  'db-step-up': { n: 'Subidas al banco con mancuernas', m: ['Cuádriceps', 'Glúteo'], eq: 'Mancuernas + banco', t: 'comp', rest: 90, inc: 5,
+    cues: ['Pie completo sobre el banco.', 'Sube empujando con esa pierna, sin impulsarte con la de abajo.', 'Baja controlado. Reps por pierna.'] },
+  'db-walking-lunge': { n: 'Zancadas caminando con mancuernas', m: ['Cuádriceps', 'Glúteo'], eq: 'Mancuernas', t: 'comp', rest: 120, inc: 5,
+    cues: ['Pasos largos, torso derecho.', 'Baja la rodilla de atrás casi al piso.', 'Cuenta reps por pierna.'] },
+  'db-reverse-lunge': { n: 'Zancada hacia atrás con mancuernas', m: ['Glúteo', 'Cuádriceps'], eq: 'Mancuernas', t: 'comp', rest: 90, inc: 5,
+    cues: ['Paso hacia atrás, baja recto.', 'Más fácil para las rodillas que la zancada al frente.', 'Reps por pierna.'] },
+  'db-split-squat': { n: 'Zancada fija con mancuernas', m: ['Cuádriceps', 'Glúteo'], eq: 'Mancuernas', t: 'comp', rest: 90, inc: 5,
+    cues: ['Pies separados adelante y atrás, sin moverlos.', 'Sube y baja recto.', 'Reps por pierna.'] },
+  'sissy-squat': { n: 'Sentadilla sissy asistida', m: ['Cuádriceps'], eq: 'Peso corporal', t: 'iso', rest: 60, inc: 0, bw: true,
+    cues: ['Agárrate de un poste.', 'Inclina el torso atrás mientras llevas las rodillas al frente.', 'Baja hasta donde controles. Peso 0 = solo tu cuerpo.'] },
+  'bw-squat': { n: 'Sentadilla con peso corporal', m: ['Cuádriceps', 'Glúteo'], eq: 'Peso corporal', t: 'comp', rest: 60, inc: 0, bw: true,
+    cues: ['Pies al ancho de hombros.', 'Baja como si te sentaras atrás.', 'Ideal para calentar o días de poco tiempo.'] },
+  'wall-sit': { n: 'Sentadilla isométrica en pared', m: ['Cuádriceps'], eq: 'Peso corporal', t: 'iso', rest: 60, inc: 0, bw: true,
+    cues: ['Espalda en la pared, rodillas a 90°.', 'Aguanta sin moverte.', 'En reps pon los segundos.'] },
+
+  // ===== FEMORAL Y GLÚTEO
+  'lying-leg-curl': { n: 'Curl femoral acostado', m: ['Femoral'], eq: 'Máquina', t: 'iso', rest: 75, inc: 5,
+    cues: ['Boca abajo, cojín arriba de los talones.', 'Cadera pegada al banco.', 'Sube los talones a los glúteos y baja lento.'] },
+  'leg-curl-1leg': { n: 'Curl femoral a una pierna', m: ['Femoral'], eq: 'Máquina', t: 'iso', rest: 45, inc: 5,
+    cues: ['Una pierna a la vez en la máquina de curl.', 'Dobla al máximo y aprieta.', 'Igual reps de cada lado.'] },
+  'db-single-leg-rdl': { n: 'Peso muerto rumano a una pierna', m: ['Femoral', 'Glúteo'], eq: 'Mancuerna', t: 'comp', rest: 75, inc: 5,
+    cues: ['Mancuerna en la mano contraria a la pierna de apoyo.', 'Inclínate llevando la pierna de atrás estirada.', 'Cadera derecha, no la gires. Reps por pierna.'] },
+  'smith-good-morning': { n: 'Buenos días en Smith', m: ['Femoral', 'Espalda', 'Glúteo'], eq: 'Smith', t: 'comp', rest: 120, inc: 5,
+    cues: ['Barra en la espalda como en sentadilla.', 'Rodillas apenas dobladas, inclínate llevando la cadera atrás.', 'Espalda recta siempre. Peso ligero.'] },
+  'cable-pull-through': { n: 'Pull-through en polea', m: ['Glúteo', 'Femoral'], eq: 'Polea baja con cuerda', t: 'comp', rest: 90, inc: 5,
+    cues: ['De espaldas a la polea, cuerda entre las piernas.', 'Lleva la cadera atrás y luego al frente apretando glúteos.', 'Brazos solo sostienen.'] },
+  'db-hip-thrust': { n: 'Hip thrust con mancuerna', m: ['Glúteo', 'Femoral'], eq: 'Mancuerna + banco', t: 'comp', rest: 90, inc: 5,
+    cues: ['Espalda alta en el banco, mancuerna sobre la cadera.', 'Sube hasta quedar en línea recta.', 'Aprieta 1 segundo arriba.'] },
+  'glute-bridge': { n: 'Puente de glúteo en el piso', m: ['Glúteo'], eq: 'Peso corporal', t: 'iso', rest: 60, inc: 5,
+    cues: ['Acostado, rodillas dobladas, pies cerca de la cadera.', 'Sube la cadera apretando glúteos.', 'Pon una mancuerna sobre la cadera para hacerlo más pesado.'] },
+  'smith-glute-bridge': { n: 'Puente de glúteo en Smith', m: ['Glúteo'], eq: 'Smith', t: 'comp', rest: 90, inc: 10,
+    cues: ['Acostado en el piso bajo la barra, con cojín en la cadera.', 'Sube la cadera hasta arriba y aprieta.', 'Recorrido corto, mucho glúteo.'] },
+  'glute-kickback-machine': { n: 'Patada de glúteo en máquina', m: ['Glúteo'], eq: 'Máquina de glúteo', t: 'iso', rest: 60, inc: 5,
+    cues: ['Pecho apoyado, pie en la plataforma.', 'Empuja hacia atrás y arriba apretando el glúteo.', 'No arquees la espalda baja.'] },
+  'cable-kickback-glute': { n: 'Patada de glúteo en polea', m: ['Glúteo'], eq: 'Polea baja (tobillera)', t: 'iso', rest: 45, inc: 5,
+    cues: ['Tobillera en la polea baja, agárrate de la máquina.', 'Lleva la pierna atrás con la rodilla casi recta.', 'Aprieta el glúteo arriba.'] },
+  'cable-hip-abduction': { n: 'Abducción de cadera en polea', m: ['Glúteo'], eq: 'Polea baja (tobillera)', t: 'iso', rest: 45, inc: 5,
+    cues: ['De lado a la polea, tobillera en la pierna de afuera.', 'Abre la pierna hacia el lado.', 'Controla la vuelta.'] },
+  'hip-adductor': { n: 'Aductor en máquina', m: ['Aductor'], eq: 'Máquina', t: 'iso', rest: 60, inc: 5,
+    cues: ['Rodillas contra los cojines, empieza abierto.', 'Cierra las piernas apretando.', 'Abre lento hasta sentir estiramiento.'] },
+  'cable-hip-adduction': { n: 'Aducción de cadera en polea', m: ['Aductor'], eq: 'Polea baja (tobillera)', t: 'iso', rest: 45, inc: 5,
+    cues: ['De lado a la polea, tobillera en la pierna de adentro.', 'Cruza la pierna por delante del cuerpo.', 'Regresa lento.'] },
+  'db-sumo-squat': { n: 'Sentadilla sumo con mancuerna', m: ['Aductor', 'Glúteo', 'Cuádriceps'], eq: 'Mancuerna', t: 'comp', rest: 90, inc: 5,
+    cues: ['Pies muy abiertos, puntas hacia afuera.', 'Mancuerna colgando entre las piernas.', 'Baja recto y empuja con los talones.'] },
+  'frog-pump': { n: 'Frog pumps (puente de rana)', m: ['Glúteo'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Acostado, plantas de los pies juntas y rodillas abiertas.', 'Sube la cadera rápido y aprieta glúteos.', 'Reps altas: 20–30.'] },
+
+  // ===== PANTORRILLA
+  'seated-calf-db': { n: 'Pantorrilla sentado con mancuernas', m: ['Pantorrilla'], eq: 'Mancuernas + banco', t: 'iso', rest: 45, inc: 5,
+    cues: ['Sentado, puntas en un disco, mancuernas sobre las rodillas.', 'Baja el talón y sube lo más alto posible.', 'Trabaja el sóleo.'] },
+  'smith-seated-calf': { n: 'Pantorrilla sentado en Smith', m: ['Pantorrilla'], eq: 'Smith + banco', t: 'iso', rest: 45, inc: 10,
+    cues: ['Banco bajo la barra, barra sobre las rodillas con cojín.', 'Puntas en un disco.', 'Rango completo y pausa abajo.'] },
+  'db-single-calf': { n: 'Pantorrilla de pie a una pierna', m: ['Pantorrilla'], eq: 'Mancuerna + escalón', t: 'iso', rest: 45, inc: 5,
+    cues: ['Punta de un pie en un escalón, mancuerna en la misma mano.', 'Baja el talón, sube a la punta.', 'Agárrate con la otra mano para equilibrio.'] },
+  'calf-raise-bw': { n: 'Pantorrilla de pie sin peso', m: ['Pantorrilla'], eq: 'Peso corporal + escalón', t: 'iso', rest: 30, inc: 0, bw: true,
+    cues: ['Puntas en un escalón.', 'Sube y baja lento.', 'Reps altas.'] },
+  'tibialis-raise': { n: 'Elevación de puntas (tibial)', m: ['Pantorrilla'], eq: 'Peso corporal', t: 'iso', rest: 30, inc: 0, bw: true,
+    cues: ['Espalda en la pared, talones un paso adelante.', 'Sube las puntas de los pies lo más que puedas.', 'Bueno para las espinillas y rodillas.'] },
+
+  // ===== ABDOMEN
+  'captain-chair-knee': { n: 'Rodillas al pecho en silla romana', m: ['Abdomen'], eq: 'Silla romana', t: 'iso', rest: 60, inc: 0, bw: true,
+    cues: ['Antebrazos en los cojines, espalda pegada.', 'Sube rodillas al pecho enrollando la cadera.', 'Baja sin columpiarte.'] },
+  'straight-leg-raise': { n: 'Elevación de piernas rectas en silla romana', m: ['Abdomen'], eq: 'Silla romana', t: 'iso', rest: 60, inc: 0, bw: true,
+    cues: ['Piernas casi rectas.', 'Súbelas hasta la horizontal.', 'Más difícil que con rodillas dobladas.'] },
+  'oblique-knee-raise': { n: 'Rodillas cruzadas en silla romana', m: ['Abdomen'], eq: 'Silla romana', t: 'iso', rest: 60, inc: 0, bw: true,
+    cues: ['Sube las rodillas hacia un lado, luego al otro.', 'Trabaja los oblicuos.', 'Cuenta reps por lado.'] },
+  'decline-crunch': { n: 'Crunch en banco declinado', m: ['Abdomen'], eq: 'Banco de abdomen', t: 'iso', rest: 60, inc: 5,
+    cues: ['Pies trabados, brazos cruzados en el pecho.', 'Enrolla el torso sin jalar del cuello.', 'Sostén un disco para hacerlo más pesado.'] },
+  'crunch': { n: 'Crunch en el piso', m: ['Abdomen'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Rodillas dobladas, manos en el pecho o tocando las orejas.', 'Despega los hombros enrollando el abdomen.', 'Exhala arriba.'] },
+  'reverse-crunch': { n: 'Crunch invertido', m: ['Abdomen'], eq: 'Banco o piso', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Acostado, rodillas dobladas arriba.', 'Lleva las rodillas al pecho despegando la cadera.', 'Baja lento.'] },
+  'plank': { n: 'Plancha', m: ['Abdomen'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Antebrazos en el piso, cuerpo recto de cabeza a talones.', 'Aprieta glúteos y abdomen.', 'En reps pon los segundos (30–60).'] },
+  'side-plank': { n: 'Plancha lateral', m: ['Abdomen'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['De lado sobre un antebrazo, cadera arriba.', 'Cuerpo recto.', 'En reps pon los segundos por lado.'] },
+  'dead-bug': { n: 'Dead bug', m: ['Abdomen'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Boca arriba, brazos al techo y rodillas a 90°.', 'Estira brazo y pierna contrarios sin despegar la espalda baja.', 'Alterna lento.'] },
+  'cable-woodchop': { n: 'Leñador en polea', m: ['Abdomen'], eq: 'Polea (manija)', t: 'iso', rest: 45, inc: 5,
+    cues: ['Polea arriba, de lado a la máquina.', 'Jala en diagonal hacia la rodilla contraria girando el torso.', 'Brazos casi rectos. Reps por lado.'] },
+  'pallof-press': { n: 'Press Pallof', m: ['Abdomen'], eq: 'Polea (manija)', t: 'iso', rest: 45, inc: 5,
+    cues: ['De lado a la polea a la altura del pecho.', 'Empuja la manija al frente sin dejar que te gire.', 'Aguanta 2 segundos y regresa.'] },
+  'db-side-bend': { n: 'Inclinación lateral con mancuerna', m: ['Abdomen'], eq: 'Mancuerna', t: 'iso', rest: 45, inc: 5,
+    cues: ['Mancuerna en una mano, de pie.', 'Inclínate hacia ese lado y sube con el oblicuo del otro lado.', 'Reps por lado.'] },
+  'russian-twist': { n: 'Giros rusos', m: ['Abdomen'], eq: 'Peso corporal o mancuerna', t: 'iso', rest: 45, inc: 5,
+    cues: ['Sentado, torso inclinado atrás, pies en el piso o arriba.', 'Gira el torso de lado a lado.', 'Agrega una mancuerna para más reto.'] },
+  'torso-rotation': { n: 'Rotación de torso en máquina', m: ['Abdomen'], eq: 'Máquina', t: 'iso', rest: 45, inc: 5,
+    cues: ['Ajusta el rango para no pasarte.', 'Gira con el abdomen, no con los brazos.', 'Lento y controlado. Reps por lado.'] },
+  'mountain-climber': { n: 'Escaladores', m: ['Abdomen'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['En posición de lagartija.', 'Lleva las rodillas al pecho alternando rápido.', 'En reps pon los segundos.'] },
+  'ab-bench-situp': { n: 'Abdominales en banco inclinado (sit-up)', m: ['Abdomen'], eq: 'Banco de abdomen', t: 'iso', rest: 60, inc: 5,
+    cues: ['Pies trabados, sube hasta quedar sentado.', 'Baja lento enrollando la espalda.', 'Con disco en el pecho para más peso.'] },
+
+  // ===== Extra para músculos con pocas opciones
+  'seated-leg-curl-pause': { n: 'Curl femoral sentado con pausa', m: ['Femoral'], eq: 'Máquina', t: 'iso', rest: 75, inc: 5,
+    cues: ['Igual que el curl femoral, pero aguanta 2 segundos con la rodilla doblada.', 'Usa un poco menos de peso.', 'Baja en 3 segundos.'] },
+  'db-leg-curl': { n: 'Curl femoral con mancuerna acostado', m: ['Femoral'], eq: 'Mancuerna + banco', t: 'iso', rest: 60, inc: 5,
+    cues: ['Boca abajo en el banco, mancuerna entre los pies.', 'Dobla las rodillas llevando la mancuerna arriba.', 'Peso ligero y controlado.'] },
+  'smith-sumo-deadlift': { n: 'Peso muerto sumo en Smith', m: ['Femoral', 'Glúteo', 'Aductor'], eq: 'Smith', t: 'comp', rest: 150, inc: 10,
+    cues: ['Pies muy abiertos, puntas afuera, barra pegada a las espinillas.', 'Espalda recta, empuja el piso con las piernas.', 'Sube apretando glúteos.'] },
+  'db-stiff-leg': { n: 'Peso muerto piernas rígidas con mancuernas', m: ['Femoral', 'Glúteo'], eq: 'Mancuernas', t: 'comp', rest: 120, inc: 5,
+    cues: ['Piernas casi rectas.', 'Baja las mancuernas pegadas a las piernas con la espalda recta.', 'Siente el estiramiento atrás del muslo.'] },
+  'nordic-curl-assisted': { n: 'Curl nórdico asistido', m: ['Femoral'], eq: 'Peso corporal', t: 'iso', rest: 90, inc: 0, bw: true,
+    cues: ['De rodillas con los talones trabados (bajo un banco o con alguien).', 'Déjate caer al frente lo más lento posible.', 'Usa las manos para frenar abajo y empuja para regresar.'] },
+  'single-leg-glute-bridge': { n: 'Puente de glúteo a una pierna', m: ['Glúteo', 'Femoral'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Acostado, una pierna doblada y la otra arriba.', 'Sube la cadera empujando con el talón.', 'Reps por pierna.'] },
+  'hip-thrust-1leg': { n: 'Hip thrust a una pierna en banco', m: ['Glúteo'], eq: 'Banco', t: 'iso', rest: 60, inc: 5,
+    cues: ['Espalda alta en el banco, un pie en el piso.', 'Sube la cadera hasta quedar recto.', 'Pon una mancuerna en la cadera para más reto.'] },
+  'machine-glute-bridge': { n: 'Puente de glúteo en prensa (pies altos, corto)', m: ['Glúteo'], eq: 'Prensa', t: 'comp', rest: 90, inc: 10,
+    cues: ['Pies altos y abiertos en la plataforma.', 'Recorrido corto abajo, empuja con talones.', 'Aprieta glúteos arriba sin bloquear rodillas.'] },
+  'adductor-squeeze': { n: 'Apretar aductores con balón o cojín', m: ['Aductor'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Acostado con rodillas dobladas y un cojín entre ellas.', 'Aprieta fuerte 5 segundos y suelta.', 'Bueno para la ingle y las rodillas.'] },
+  'copenhagen-plank': { n: 'Plancha Copenhague', m: ['Aductor', 'Abdomen'], eq: 'Banco', t: 'iso', rest: 60, inc: 0, bw: true,
+    cues: ['De lado, pie o rodilla de arriba sobre el banco.', 'Sube la cadera y aguanta.', 'Versión fácil: con la rodilla apoyada. En reps pon los segundos.'] },
+  'leg-press-calf-1leg': { n: 'Pantorrilla en prensa a una pierna', m: ['Pantorrilla'], eq: 'Prensa', t: 'iso', rest: 45, inc: 10,
+    cues: ['Punta de un pie en el borde de la plataforma.', 'Baja el talón y sube completo.', 'Reps por pierna.'] },
+  'smith-calf-toes-in': { n: 'Pantorrilla en Smith puntas hacia adentro', m: ['Pantorrilla'], eq: 'Smith + escalón', t: 'iso', rest: 45, inc: 10,
+    cues: ['Igual que la pantorrilla de pie, pero con las puntas hacia adentro.', 'Rango completo con pausa abajo.', 'Enfatiza la parte externa.'] },
+  'db-farmer-calf': { n: 'Pantorrilla caminando de puntas', m: ['Pantorrilla'], eq: 'Mancuernas', t: 'iso', rest: 45, inc: 5,
+    cues: ['Mancuernas a los lados.', 'Camina en puntas, lo más alto posible.', 'En reps pon los segundos.'] },
+  'machine-shrug': { n: 'Encogimientos en máquina de press', m: ['Trapecio'], eq: 'Máquina', t: 'iso', rest: 60, inc: 5,
+    cues: ['Usa la prensa de pecho o de hombro con los brazos estirados.', 'Sube los hombros sin doblar los codos.', 'Pausa arriba.'] },
+  'db-incline-shrug': { n: 'Encogimientos boca abajo en banco inclinado', m: ['Trapecio', 'Espalda'], eq: 'Mancuernas + banco', t: 'iso', rest: 60, inc: 5,
+    cues: ['Pecho en banco a 45°, brazos colgando.', 'Lleva los hombros hacia atrás y arriba.', 'Trabaja el trapecio medio.'] },
+  'cable-face-pull-high': { n: 'Face pull con rotación (manos arriba)', m: ['Trapecio', 'Hombro'], eq: 'Polea con cuerda', t: 'iso', rest: 60, inc: 5,
+    cues: ['Jala la cuerda a la cara y termina con las manos arriba, como mostrando los bíceps.', 'Codos altos.', 'Peso ligero, pausa atrás.'] },
+  'cable-wrist-curl': { n: 'Curl de muñeca en polea', m: ['Antebrazo'], eq: 'Polea baja (barra)', t: 'iso', rest: 45, inc: 5,
+    cues: ['Antebrazos sobre los muslos, palmas arriba.', 'Sube solo con las muñecas.', 'Reps altas.'] },
+  'plate-pinch': { n: 'Sostener discos con pinza', m: ['Antebrazo'], eq: 'Discos', t: 'iso', rest: 60, inc: 5,
+    cues: ['Junta dos discos lisos y sostenlos con los dedos.', 'Aguanta lo más que puedas.', 'En reps pon los segundos.'] },
+  'db-reverse-curl': { n: 'Curl invertido con mancuernas', m: ['Antebrazo', 'Bíceps'], eq: 'Mancuernas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Palmas hacia abajo.', 'Sube sin mover los codos.', 'Baja lento.'] },
+  'cable-crunch-oblique': { n: 'Crunch oblicuo en polea', m: ['Abdomen'], eq: 'Polea alta con cuerda', t: 'iso', rest: 45, inc: 5,
+    cues: ['De rodillas con la cuerda, gira un poco al bajar.', 'Lleva el codo hacia la cadera contraria.', 'Alterna o haz todas de un lado.'] },
+  'hollow-hold': { n: 'Hollow hold (banana)', m: ['Abdomen'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Boca arriba, espalda baja pegada al piso.', 'Despega hombros y piernas, brazos al frente.', 'En reps pon los segundos.'] },
+  'bicycle-crunch': { n: 'Crunch de bicicleta', m: ['Abdomen'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['Lleva el codo a la rodilla contraria alternando.', 'Lento y controlado, no jales el cuello.', 'Cuenta reps por lado.'] },
+  'smith-hanging-knee': { n: 'Rodillas al pecho colgado en Smith', m: ['Abdomen'], eq: 'Smith', t: 'iso', rest: 60, inc: 0, bw: true,
+    cues: ['Cuélgate de la barra del Smith en lo más alto (con seguros puestos).', 'Sube las rodillas al pecho enrollando la cadera.', 'Sin columpiarte.'] },
+  'plank-shoulder-tap': { n: 'Plancha tocando hombros', m: ['Abdomen', 'Hombro'], eq: 'Peso corporal', t: 'iso', rest: 45, inc: 0, bw: true,
+    cues: ['En posición de lagartija con pies abiertos.', 'Toca el hombro contrario sin mover la cadera.', 'Alterna.'] },
+  'machine-back-row-1arm': { n: 'Remo en máquina a un brazo', m: ['Espalda', 'Bíceps'], eq: 'Máquina', t: 'comp', rest: 75, inc: 5,
+    cues: ['Pecho en el cojín, un brazo a la vez.', 'Jala con el codo y gira un poco el torso al final.', 'Estira completo.'] },
+  'kneeling-cable-row': { n: 'Remo hincado en polea alta', m: ['Espalda'], eq: 'Polea alta (manijas)', t: 'comp', rest: 75, inc: 5,
+    cues: ['Hincado frente a la polea alta.', 'Jala hacia el pecho con los codos abiertos o pegados.', 'Junta escápulas.'] },
+  'db-lateral-partial': { n: 'Elevaciones laterales parciales (pesadas)', m: ['Hombro'], eq: 'Mancuernas', t: 'iso', rest: 60, inc: 5,
+    cues: ['Usa un poco más de peso que normal.', 'Sube solo la mitad del recorrido.', 'Ideal como última serie.'] },
+  'pike-push-up': { n: 'Lagartijas pica (para hombro)', m: ['Hombro', 'Tríceps'], eq: 'Peso corporal', t: 'comp', rest: 75, inc: 0, bw: true,
+    cues: ['Cadera arriba formando una V invertida.', 'Baja la cabeza entre las manos.', 'Empuja hacia arriba con los hombros.'] },
+});
+
+// Categoría de equipo (para filtrar): Máquina, Polea, Smith, Mancuernas, Peso corporal
+function eqCat(e) {
+  const q = (e.eq || '').toLowerCase();
+  if (q.includes('smith')) return 'Smith';
+  if (q.includes('polea')) return 'Polea';
+  if (q.includes('mancuerna')) return 'Mancuernas';
+  if (/máquina|prensa|predicador|asistida/.test(q)) return 'Máquina';
+  return 'Peso corporal';
+}
+const EQ_CATS = ['Máquina', 'Polea', 'Smith', 'Mancuernas', 'Peso corporal'];
+MUSCLES.push('Trapecio', 'Antebrazo', 'Aductor');
 // ---------- Alimentos genéricos, valores por 100 g (aprox. USDA / SMAE)
 // [nombre, categoría, unidad, gramos por unidad, kcal, proteína, carbos, grasa]
 const G_FOODS = [
@@ -4718,6 +5154,8 @@ function startRest(sec, label) { unlockAudio(); ui({ timer: { end: Date.now() + 
 
 let wakeLock = null;
 async function keepAwake(on) {
+  const ka = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.OsoKeepAwake;
+  if (ka && window.OSO_APK) { try { await (on ? ka.on() : ka.off()); } catch (e) { } return; }
   try {
     if (on && !wakeLock && navigator.wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
     if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
@@ -4863,13 +5301,13 @@ function Confirm({ title, text, yes, danger, onYes }) {
 
 function SyncBadge() {
   const u = useUI();
-  const map = { ok: 'Guardado', busy: 'Guardando…', err: 'Sin conexión', local: 'En este equipo' };
+  const map = { ok: 'Guardado', busy: 'Guardando…', err: 'Sin conexión', local: window.OSO_APK ? 'En tu cel' : 'En este equipo' };
   return html`<button class=${'sync ' + u.sync} onClick=${() => openSheet('syncinfo')} aria-label="Estado de guardado"><i></i>${map[u.sync]}</button>`;
 }
 function SyncInfo() {
   const u = useUI();
   return html`<${Sheet} title="Dónde se guardan tus datos">
-    ${u.sync === 'local' ? html`<p>Tus datos se están guardando en este navegador. Si borras los datos del navegador se pierden, así que de vez en cuando exporta un respaldo en <b>Más → Respaldo</b>.</p>`
+    ${u.sync === 'local' ? (window.OSO_APK ? html`<p>Tus datos se guardan dentro de esta app en tu cel, sin internet. Si desinstalas la app se borran, así que de vez en cuando exporta un respaldo en <b>Más → Respaldo → Descargar</b> (lo puedes mandar a Drive o WhatsApp).</p>` : html`<p>Tus datos se están guardando en este navegador. Si borras los datos del navegador se pierden, así que de vez en cuando exporta un respaldo en <b>Más → Respaldo</b>.</p>`)
       : html`<p>Todo se guarda en tu cuenta de Claude, así que lo ves igual desde el cel o la compu. También queda una copia en este navegador por si se va el internet: lo que registres sin conexión se sube solo cuando vuelva.</p>`}
     ${u.sync === 'err' ? html`<p class="note">Ahorita no hay conexión con tu cuenta. Sigue registrando normal; se sincroniza al volver.</p>` : null}
     ${u.sync !== 'local' ? html`<button class="btn ghost" onClick=${() => { closeSheet(); Sync.pull(); }}>Sincronizar ahora</button>` : html`<p class="small muted">Para pasar tus datos a otro equipo: Más → Respaldo → Descargar, y en el otro equipo Importar desde archivo.</p>`}
@@ -5011,16 +5449,11 @@ function FoodToday() {
   const t = targets(today()), tot = dayTotals(today());
   return html`<section class="card">
     <div class="row between"><h3 class="h3">Comida de hoy <span class="pill" style="vertical-align:2px">${t.type === 'train' ? 'Entreno' : 'Descanso'}</span></h3><button class="link" onClick=${() => { ui({ tab: 'comida', foodDate: today() }); window.scrollTo(0, 0); }}>Ver todo</button></div>
-    <div class="macro">
-      <div class="stack" style="gap:6px">
-        <div class="k"><span class="num mid">${fmtNum(tot.kcal)}</span><span class="small muted">/ ${t.kcal ? fmtNum(t.kcal) : '–'} kcal</span></div>
-        <${Bar} v=${tot.kcal} max=${t.kcal} />
-      </div>
-      <div class="stack" style="gap:6px">
-        <div class="k"><span class="num mid">${fmtNum(tot.p)}</span><span class="small muted">/ ${t.p ? fmtNum(t.p) : '–'} g proteína</span></div>
-        <${Bar} v=${tot.p} max=${t.p} kind="prot" />
-      </div>
+    <div class="rings">
+      <${Ring} v=${tot.kcal} max=${t.kcal} color="url(#gHoney)" label="Calorías" unit="" />
+      <${Ring} v=${tot.p} max=${t.p} color="var(--prot)" label="Proteína (g)" unit=" g" />
     </div>
+    <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gHoney" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4b453" /><stop offset="1" stop-color="#df8a22" /></linearGradient></defs></svg>
     <button class="btn ghost block" onClick=${() => openSheet('food', { date: today() })}><${Icon} n="plus" />Registrar comida</button>
   </section>`;
 }
@@ -5037,7 +5470,7 @@ function HabitGrid({ date }) {
     const on = habitDone(d, h.id);
     return html`<button class=${`habit ${on ? 'on' : ''} ${h.auto ? 'auto' : ''}`} aria-pressed=${on} onClick=${() => {
       if (h.auto) { toast('Se marca solo cuando registras tu proteína'); return; }
-      update(s => { const day = ensureDay(s, d); day.habits[h.id] = !day.habits[h.id]; });
+      haptic(); update(s => { const day = ensureDay(s, d); day.habits[h.id] = !day.habits[h.id]; });
     }}><span class="box">${on ? html`<${Icon} n="check" w="3" />` : null}</span><span>${h.n}</span></button>`;
   })}</div>`;
 }
@@ -5245,7 +5678,7 @@ function ExerciseCard({ w, e, i }) {
     const wv = set.w != null ? set.w : (ex.bw ? 0 : null);
     if (wv == null) { toast('Escribe el peso que usaste'); const el = document.getElementById(`w-${i}-${j}`); el && el.focus(); return; }
     const rv = set.r != null ? set.r : (tg.r || e.lo);
-    update(s => { const S2 = s.active.ex[i].sets[j]; S2.w = wv; S2.r = rv; S2.done = true; }, { now: true });
+    haptic(18); update(s => { const S2 = s.active.ex[i].sets[j]; S2.w = wv; S2.r = rv; S2.done = true; }, { now: true });
     const last = j === e.sets.length - 1;
     const allNow = e.sets.every((s, x) => x === j || s.done);
     if (allNow) {
@@ -5323,8 +5756,9 @@ function DoneSheet({ id }) {
   const wk = weekOf(w.date);
   const n = wk ? S.workouts.filter(x => x.date >= wk.start && x.date <= wk.end).length : null;
   return html`<${Sheet} title="¡Entreno guardado!">
+    <${Confetti} />
     <div class="stack" style="align-items:center;text-align:center;gap:6px">
-      <span style="width:48px;height:48px;color:var(--accent)"><${Icon} n="trophy" /></span>
+      <span class="trophy-burst"><${Icon} n="trophy" /></span>
       <h2 class="h2">${w.dayName} listo</h2>
       ${wk ? html`<p class="muted">${n} de ${wk.daysPerWeek} esta semana</p>` : null}
     </div>
@@ -6031,6 +6465,105 @@ function PortionHost({ ikey, temp, date }) {
   if (!it) return null;
   return html`<${PortionSheet} item=${it} date=${date} />`;
 }
+// ---------- v7: app Android (APK), marca, biblioteca y detalles visuales
+const IS_APK = !!(window.OSO_APK && window.Capacitor);
+const APK_URL = 'https://github.com/TheRobotMan74/oso-gym/releases/latest/download/OsoGym.apk';
+const capPlugin = n => { try { return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins[n]; } catch (e) { return null; } };
+
+// Vibración cortita (al marcar series y hábitos)
+function haptic(ms = 12) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } }
+
+// En el APK el respaldo se guarda en un archivo y se abre el menú de compartir (Drive, WhatsApp, Archivos…)
+async function apkShareFile(filename, data) {
+  const FS = capPlugin('Filesystem'), Share = capPlugin('Share');
+  if (!FS || !Share) throw new Error('sin plugins');
+  const r = await FS.writeFile({ path: filename, data, directory: 'CACHE', encoding: 'utf8' });
+  try { await Share.share({ title: 'Respaldo de Oso Gym', files: [r.uri], dialogTitle: 'Guardar respaldo' }); }
+  catch (e) { if (!/cancel/i.test(String(e && e.message))) throw e; }
+}
+
+// ¿Hay un APK más nuevo? (solo dentro de la app Android)
+function UpdateCard() {
+  const [rel, setRel] = useState(null);
+  useEffect(() => {
+    if (!IS_APK) return;
+    fetch('https://api.github.com/repos/TheRobotMan74/oso-gym/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (!j || !j.tag_name) return; const v = Number(String(j.tag_name).split('.').pop()); if (v > window.OSO_APK.version) setRel({ v, tag: j.tag_name }); })
+      .catch(() => { });
+  }, []);
+  if (!rel) return null;
+  return html`<section class="card update-card">
+    <div class="stack" style="gap:4px"><span class="eyebrow" style="color:inherit;opacity:.75">Versión nueva</span>
+      <h3 class="h2">Oso Gym ${rel.tag.replace(/^v/, '')}</h3>
+      <p class="small">Bájala e instálala encima: tus datos se quedan.</p></div>
+    <a class="btn block" href=${APK_URL} target="_blank" rel="noopener"><${Icon} n="save" />Descargar actualización</a>
+  </section>`;
+}
+
+// Logo: osito con mancuerna (mismo que el ícono de la app)
+function Brand() {
+  return html`<span class="brand" aria-hidden="true"><svg viewBox="0 0 512 512">
+    <defs><linearGradient id="bh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7bd5c" /><stop offset="1" stop-color="#d9831f" /></linearGradient>
+      <radialGradient id="bb" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#2a3128" /><stop offset="1" stop-color="#141814" /></radialGradient></defs>
+    <rect width="512" height="512" fill="url(#bb)" />
+    <g transform="translate(256 256) scale(.92) translate(-256 -262)">
+      <g fill="url(#bh)"><circle cx="170" cy="168" r="52" /><circle cx="342" cy="168" r="52" /><ellipse cx="256" cy="262" rx="128" ry="116" /></g>
+      <g fill="#8f4f0d" opacity=".55"><circle cx="170" cy="168" r="26" /><circle cx="342" cy="168" r="26" /></g>
+      <ellipse cx="256" cy="298" rx="58" ry="44" fill="#fbe3b4" /><ellipse cx="256" cy="280" rx="20" ry="14" fill="#1c211c" />
+      <path d="M256 294v14M238 314c10 8 26 8 36 0" stroke="#1c211c" stroke-width="7" stroke-linecap="round" fill="none" />
+      <circle cx="210" cy="238" r="12" fill="#1c211c" /><circle cx="302" cy="238" r="12" fill="#1c211c" />
+      <rect x="132" y="380" width="248" height="20" rx="10" fill="#c9cfc6" />
+      <g fill="#2e352d" stroke="#f0a64a" stroke-width="5"><rect x="104" y="352" width="34" height="76" rx="12" /><rect x="374" y="352" width="34" height="76" rx="12" /><rect x="80" y="364" width="28" height="52" rx="10" /><rect x="404" y="364" width="28" height="52" rx="10" /></g>
+    </g></svg></span>`;
+}
+
+// Colores por músculo (insignias de la biblioteca)
+const MUSCLE_COLORS = {
+  'Pecho': '#d9622b', 'Espalda': '#2f7bbf', 'Hombro': '#8a5cc7', 'Bíceps': '#d23f6b', 'Tríceps': '#c2477f', 'Antebrazo': '#9c6b3f',
+  'Trapecio': '#4f6fb0', 'Cuádriceps': '#2c9a6a', 'Femoral': '#3d8a4f', 'Glúteo': '#c88a12', 'Aductor': '#6b9a2c', 'Pantorrilla': '#2a9aa3', 'Abdomen': '#5d6670',
+};
+const MUSCLE_ABBR = { 'Pecho': 'Pe', 'Espalda': 'Es', 'Hombro': 'Ho', 'Bíceps': 'Bí', 'Tríceps': 'Tr', 'Antebrazo': 'An', 'Trapecio': 'Tp', 'Cuádriceps': 'Cu', 'Femoral': 'Fe', 'Glúteo': 'Gl', 'Aductor': 'Ad', 'Pantorrilla': 'Pa', 'Abdomen': 'Ab' };
+function MBadge({ m, sm }) {
+  const c = MUSCLE_COLORS[m] || '#6b7468';
+  return html`<span class=${'mbadge' + (sm ? ' sm' : '')} style=${`background:linear-gradient(160deg, color-mix(in srgb, ${c} 82%, #fff), ${c})`} aria-hidden="true">${MUSCLE_ABBR[m] || (m || '?').slice(0, 2)}</span>`;
+}
+
+// Biblioteca: portada por músculo + buscador
+function Library() {
+  const [m, setM] = useState(null);
+  const ids = Object.keys(EX);
+  const count = mm => ids.filter(id => EX[id].m[0] === mm).length;
+  if (m !== null) return html`
+    <button class="btn sm quiet" style="align-self:flex-start;margin-top:-6px" onClick=${() => setM(null)}><${Icon} n="left" />Todos los músculos</button>
+    <section class="card"><${ExList} initialMuscle=${m} /></section>`;
+  return html`
+    <section class="card hero">
+      <span class="eyebrow">Biblioteca</span>
+      <div class="row" style="align-items:flex-end;gap:12px"><span class="ex-count">${ids.length}</span><span class="small muted" style="padding-bottom:4px">ejercicios con técnica, todos con máquinas, poleas, Smith, mancuernas o tu cuerpo</span></div>
+      <button class="btn block" onClick=${() => setM('')}><${Icon} n="search" />Buscar ejercicio</button>
+    </section>
+    <div class="sec-title"><h2>Por músculo</h2></div>
+    <div class="muscle-grid">${MUSCLES.map(mm => html`<button class="muscle-tile" onClick=${() => { setM(mm); window.scrollTo(0, 0); }}>
+      <${MBadge} m=${mm} sm=${true} /><b>${mm}</b><span>${count(mm)} ejercicios</span></button>`)}</div>
+  `;
+}
+
+// Anillo de progreso (calorías / proteína)
+function Ring({ v, max, color, label, unit }) {
+  const r = 46, C = 2 * Math.PI * r, pct = max ? clamp(v / max, 0, 1) : 0;
+  return html`<div style="display:flex;flex-direction:column;align-items:center">
+    <div class="ring"><svg viewBox="0 0 112 112"><circle class="trk" cx="56" cy="56" r=${r} stroke-width="11" />
+      <circle class="val" cx="56" cy="56" r=${r} stroke-width="11" stroke=${color} stroke-dasharray=${C} stroke-dashoffset=${C * (1 - pct)} /></svg>
+      <div class="in"><span class="num">${fmtNum(v)}</span><span class="tiny muted">de ${max ? fmtNum(max) : '–'}${unit}</span></div></div>
+    <span class="lbl">${label}${max && v >= max ? ' ✓' : ''}</span></div>`;
+}
+
+// Confeti al guardar un entreno
+function Confetti() {
+  const cols = ['#f4b453', '#df8a22', '#5cbb80', '#78a8ec', '#f08a4f', '#fff'];
+  return html`<div class="confetti" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => html`<i style=${`left:${(i * 37) % 100}%;background:${cols[i % cols.length]};animation-delay:${(i % 7) * 0.08}s;animation-duration:${1.2 + (i % 5) * 0.2}s`}></i>`)}</div>`;
+}
 // ---------- Ejercicios
 function ExInfoSheet({ id }) {
   const ex = EX[id];
@@ -6039,9 +6572,11 @@ function ExInfoSheet({ id }) {
   const l = h[h.length - 1];
   const best = h.reduce((b, x) => x.e1rm > (b ? b.e1rm : 0) ? x : b, null);
   const inRoutine = S.routine.filter(d => d.items.some(i => i.ex === id)).map(d => d.name);
-  const alts = Object.keys(EX).filter(k => k !== id && EX[k].m[0] === ex.m[0]).slice(0, 4);
+  const same = Object.keys(EX).filter(k => k !== id && EX[k].m[0] === ex.m[0] && EX[k].t === ex.t);
+  const alts = [...same.filter(k => eqCat(EX[k]) !== eqCat(ex)), ...same.filter(k => eqCat(EX[k]) === eqCat(ex))].slice(0, 5);
   return html`<${Sheet} title=${ex.n}>
-    <div class="tag-row">${ex.m.map((m, i) => html`<span class=${'pill ' + (i === 0 ? 'acc' : '')}>${m}</span>`)}<span class="pill">${ex.eq}</span><span class="pill">${ex.t === 'comp' ? 'Compuesto' : 'Aislamiento'}</span></div>
+    <div class="row" style="align-items:flex-start"><${MBadge} m=${ex.m[0]} />
+    <div class="tag-row grow">${ex.m.map((m, i) => html`<span class=${'pill ' + (i === 0 ? 'acc' : '')}>${m}</span>`)}<span class="pill">${ex.eq}</span><span class="pill">${ex.t === 'comp' ? 'Compuesto' : 'Aislamiento'}</span></div></div>
     ${ex.cues.length ? html`<div class="stack"><span class="eyebrow">Cómo se hace</span><ol class="cues">${ex.cues.map(c => html`<li>${c}</li>`)}</ol></div>` : null}
     ${(PLAN.progression.noFailureExercises || []).includes(id) ? html`<p class="note">Este nunca lo lleves al fallo: deja siempre 1–2 reps en reserva. Con Smith pon los seguros a tu altura.</p>` : null}
     ${l ? html`<div class="stat-grid">
@@ -6050,7 +6585,7 @@ function ExInfoSheet({ id }) {
       <div class="stat"><span class="tiny muted">Sesiones</span><span class="num" style="font-size:20px">${h.length}</span></div>
     </div>` : html`<p class="small muted">Todavía no lo has registrado.</p>`}
     ${inRoutine.length ? html`<p class="small muted">En tu rutina: ${inRoutine.join(', ')}.</p>` : null}
-    ${alts.length ? html`<div class="stack"><span class="eyebrow">Si está ocupada la máquina</span>${alts.map(a => html`<button class="link" style="text-align:left" onClick=${() => openSheet('exinfo', { id: a })}>${EX[a].n}</button>`)}</div>` : null}
+    ${alts.length ? html`<div class="stack"><span class="eyebrow">Si está ocupada la máquina</span>${alts.map(a => html`<button class="link" style="text-align:left" onClick=${() => openSheet('exinfo', { id: a })}>${EX[a].n} <span class="tiny muted" style="font-weight:500">· ${eqCat(EX[a])}</span></button>`)}</div>` : null}
     ${h.length ? html`<button class="btn ghost block" onClick=${() => openSheet('exprog', { id })}><${Icon} n="chart" />Ver progreso</button>` : null}
   <//>`;
 }
@@ -6058,12 +6593,18 @@ function ExInfoSheet({ id }) {
 function ExList({ onPick, initialMuscle, actionLabel }) {
   const [q, setQ] = useState('');
   const [m, setM] = useState(initialMuscle || '');
+  const [eq, setEq] = useState('');
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const ids = Object.keys(EX).filter(id => (!m || EX[id].m.includes(m)) && (!q || norm(EX[id].n + ' ' + EX[id].eq).includes(norm(q))));
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  const ids = Object.keys(EX).filter(id => (!m || EX[id].m.includes(m)) && (!eq || eqCat(EX[id]) === eq) && (!words.length || words.every(w => norm(EX[id].n + ' ' + EX[id].eq + ' ' + EX[id].m.join(' ')).includes(w))))
+    .sort((a, b) => (m ? (EX[b].m[0] === m) - (EX[a].m[0] === m) : 0) || (MUSCLES.indexOf(EX[a].m[0]) - MUSCLES.indexOf(EX[b].m[0])));
   return html`
     <div class="row"><span style="width:20px;height:20px;color:var(--muted);flex:none"><${Icon} n="search" /></span><input id="ex-search" class="inp" placeholder="Buscar ejercicio o máquina" value=${q} onInput=${e => setQ(e.target.value)} /></div>
     <div class="chips">${['', ...MUSCLES].map(x => html`<button class=${'chip ' + (m === x ? 'on' : '')} onClick=${() => setM(x)}>${x || 'Todos'}</button>`)}</div>
+    <div class="chips eq">${['', ...EQ_CATS].map(x => html`<button class=${'chip ' + (eq === x ? 'on' : '')} onClick=${() => setEq(x)}>${x || 'Cualquier equipo'}</button>`)}</div>
+    <p class="tiny muted">${ids.length} ${ids.length === 1 ? 'ejercicio' : 'ejercicios'}</p>
     <div class="list">${ids.map(id => html`<div class="li">
+      <${MBadge} m=${EX[id].m[0]} />
       <button class="grow stack" style="gap:1px;background:none;border:0;padding:0;text-align:left" onClick=${() => onPick ? onPick(id) : openSheet('exinfo', { id })}>
         <span style="font-weight:600">${EX[id].n}</span><span class="tiny muted">${EX[id].m.join(', ')} · ${EX[id].eq}</span>
       </button>
@@ -6097,7 +6638,7 @@ function MoreView() {
   const sub = u.more;
   const back = html`<button class="btn sm quiet" style="align-self:flex-start" onClick=${() => ui({ more: null })}><${Icon} n="left" />Más</button>`;
   if (sub === 'rutina') return html`${back}<${RoutineEditor} />`;
-  if (sub === 'ejercicios') return html`${back}<section class="card"><${ExList} /></section>`;
+  if (sub === 'ejercicios') return html`${back}<${Library} />`;
   if (sub === 'perfil') return html`${back}<${Profile} />`;
   if (sub === 'respaldo') return html`${back}<${Backup} />`;
   if (sub === 'plan') return html`${back}<${PlanInfo} />`;
@@ -6114,11 +6655,12 @@ function MoreView() {
       <div class="grow stack" style="gap:1px"><span style="font-weight:700">${t}</span><span class="small muted">${d}</span></div>
       <span class="chev"><${Icon} n="right" /></span>
     </button>`)}</div></section>
-    ${standalone() ? null : html`<section class="card">
+    <${UpdateCard} />
+    ${standalone() || IS_APK ? null : html`<section class="card">
       <h3 class="h3">Instalar en tu cel</h3>
-      <p class="small muted"><b>iPhone (Safari):</b> botón Compartir → "Agregar a inicio". <b>Android (Chrome):</b> menú ⋮ → "Agregar a la pantalla principal". Así la abres como app con un toque.</p>
+      <p class="small muted"><b>Android:</b> baja la app (APK) en <a href=${APK_URL} target="_blank" rel="noopener" style="color:var(--accent-ink);font-weight:700">este link</a> y ábrela para instalarla. <b>iPhone (Safari):</b> botón Compartir → "Agregar a inicio".</p>
     </section>`}
-    <p class="tiny muted" style="text-align:center">Oso Gym · plan v${PLAN.version} · hecho para Planet Fitness Arcadia</p>
+    <p class="tiny muted" style="text-align:center">Oso Gym${IS_APK ? ' · app v1.' + window.OSO_APK.version : ''} · plan v${PLAN.version} · hecho para Planet Fitness Arcadia</p>
   `;
 }
 
@@ -6234,6 +6776,7 @@ function Backup() {
     const filename = `oso-gym-${today()}.json`;
     try {
       if (dl) { await dl.save({ filename, data }); return; }
+      if (IS_APK) { await apkShareFile(filename, data); return; }
       const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
@@ -6255,7 +6798,7 @@ function Backup() {
   return html`
     <section class="card">
       <h3 class="h3">Exportar</h3>
-      <p class="small muted">${S.workouts.length} entrenos, ${S.bw.length} pesadas y ${Object.keys(S.days).length} días de comida. Guárdalo en tus notas o en Drive de vez en cuando.</p>
+      <p class="small muted">${S.workouts.length} entrenos, ${S.bw.length} pesadas y ${Object.keys(S.days).length} días de comida. Guárdalo en tus notas o en Drive de vez en cuando.${IS_APK ? ' En el cel, Descargar te deja mandarlo a Drive, WhatsApp o tus archivos.' : ''}</p>
       <div class="grid2">
         <button class="btn ghost" onClick=${copy}><${Icon} n="copy" />Copiar</button>
         <button class="btn ghost" onClick=${save}><${Icon} n="save" />Descargar</button>
@@ -6336,10 +6879,10 @@ function App() {
   const [t1, t2] = titles[u.tab];
   const View = { hoy: HoyView, entrenar: TrainView, progreso: ProgressView, comida: FoodView, mas: MoreView }[u.tab];
   return html`
-    <header class="top"><div class="top-in"><h1>${t1}<small>${t2}</small></h1><${SyncBadge} /></div></header>
+    <header class="top"><div class="top-in"><${Brand} /><h1>${t1}<small>${t2}</small></h1><${SyncBadge} /></div></header>
     <main><div class=${'wrap ' + (u.timer ? 'with-timer' : '')}><${View} /></div></main>
     ${u.timer ? html`<${RestTimer} />` : null}
-    <nav class="tabs" aria-label="Secciones"><div class="in">${TABS.map(t => html`<button class=${u.tab === t.id ? 'on' : ''} aria-current=${u.tab === t.id ? 'page' : null} onClick=${() => goTab(t.id)}><${Icon} n=${t.icon} />${t.n}${t.id === 'entrenar' && s.active && u.tab !== 'entrenar' ? html`<span class="live"></span>` : null}</button>`)}</div></nav>
+    <nav class="tabs" aria-label="Secciones"><div class="in">${TABS.map(t => html`<button class=${u.tab === t.id ? 'on' : ''} aria-current=${u.tab === t.id ? 'page' : null} onClick=${() => goTab(t.id)}><span class="ic"><${Icon} n=${t.icon} /></span>${t.n}${t.id === 'entrenar' && s.active && u.tab !== 'entrenar' ? html`<span class="live"></span>` : null}</button>`)}</div></nav>
     <${SheetHost} />
     ${u.toast ? html`<div class="toast" role="status">${u.toast.msg}${u.toast.action ? html`<button onClick=${() => { u.toast.action.fn(); ui({ toast: null }); }}>${u.toast.action.label}</button>` : null}</div>` : null}
   `;
