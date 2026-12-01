@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Oso Gym</string>
+    <string name="title_activity_main">Oso Gym</string>
+    <string name="package_name">com.therobotman74.osogym</string>
+    <string name="custom_url_scheme">com.therobotman74.osogym</string>
+</resources>

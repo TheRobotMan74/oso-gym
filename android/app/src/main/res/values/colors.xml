@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#1C211C</color>
+    <color name="colorPrimaryDark">#121512</color>
+    <color name="colorAccent">#EEA23F</color>
+    <color name="oso_bg">#ECEEE9</color>
+    <color name="oso_splash">#121512</color>
+</resources>
